@@ -10,13 +10,14 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-sys.path.append(str(Path(__file__).parent))
+# app.py 位于项目根，规则/模型模块在 app/ 子目录，显式加入路径
+sys.path.insert(0, str(Path(__file__).resolve().parent / "app"))
 from rules import flag_suspicious  # noqa: E402
 from llm import explain_with_llm  # noqa: E402
 
 st.set_page_config(page_title="信用卡可疑交易提醒助手", layout="wide")
 
-CSV = Path(__file__).parent.parent / "data" / "transactions.csv"
+CSV = Path(__file__).resolve().parent / "data" / "transactions.csv"
 
 
 @st.cache_data
